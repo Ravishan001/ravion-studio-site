@@ -2,6 +2,7 @@ import { CONTACT, POS_SUBSCRIPTION as P, SOLUTIONS } from '../site-config';
 import { SITE, waLink } from '../services/data';
 import { SvcHeader, SvcFooter, Icon } from '../services/chrome';
 import SubscribeForm from './form';
+import { BillPhone, ReportPhone } from './phones';
 
 const rs = (n) => `Rs. ${Math.round(n).toLocaleString('en-US')}`;
 const customFrom = SOLUTIONS.find((s) => s.id === 'pos').tiers[0].lkr;
@@ -157,17 +158,9 @@ export default async function RavionPos({ searchParams }) {
                 ))}
               </ul>
             </div>
-            <div className="rpos-phone" aria-hidden="true">
-              <div className="rpos-phone-screen">
-                <p className="rpos-ph-top">Today</p>
-                <p className="rpos-ph-big">Rs. 48,350</p>
-                <p className="rpos-ph-sub">62 bills</p>
-                <div className="rpos-ph-row"><span>Low stock</span><b>4 items</b></div>
-                <div className="rpos-ph-row"><span>Cash</span><b>Rs. 31,200</b></div>
-                <div className="rpos-ph-row"><span>Card</span><b>Rs. 17,150</b></div>
-                <div className="rpos-ph-row"><span>Top item</span><b>Milk powder 400g</b></div>
-                <div className="rpos-ph-btn">New bill</div>
-              </div>
+            <div className="rpos-phones" aria-hidden="true">
+              <ReportPhone />
+              <BillPhone />
             </div>
           </div>
         </section>
