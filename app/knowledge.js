@@ -4,7 +4,7 @@
 //  Add extra facts, rules and answers in EXTRA_FACTS below. Redeploy after changing.
 // ─────────────────────────────────────────────────────────────
 
-import { CONTACT, SOLUTIONS, ESTIMATOR, SYSTEMS, PROJECTS, BOOKING_PRODUCT, INDUSTRIES } from './site-config';
+import { CONTACT, SOLUTIONS, ESTIMATOR, SYSTEMS, PROJECTS, BOOKING_PRODUCT, INDUSTRIES, POS_SUBSCRIPTION } from './site-config';
 
 const rs = (n) => `Rs. ${Math.round(n).toLocaleString('en-US')}`;
 const usd = (n) => `$${Math.round(n).toLocaleString('en-US')}`;
@@ -47,6 +47,7 @@ ${Object.entries(ESTIMATOR.types)
 
 OUR OWN PRODUCT
 - ${BOOKING_PRODUCT.name} (${BOOKING_PRODUCT.url}): ${BOOKING_PRODUCT.text.en}
+- ${POS_SUBSCRIPTION.name} (www.ravionstudio.com/ravion-pos): our ready POS platform, customised for each shop, with a mobile app (Android and iPhone) that can run the shop on its own. Rs. ${POS_SUBSCRIPTION.setup.toLocaleString('en-US')} setup, then Rs. ${POS_SUBSCRIPTION.monthly.toLocaleString('en-US')} a month charged to the customer's card (PayHere). Minimum ${POS_SUBSCRIPTION.minMonths} months, hardware not included. Includes: ${POS_SUBSCRIPTION.includes.map((i) => i.en).join('; ')}. Customers subscribe on that page. Suggest it to single shops that want a low upfront cost; suggest a custom POS for many counters, branches or special features.
 
 OUR WORK
 ${SYSTEMS.map((s) => `- ${typeof s.name === 'string' ? s.name : s.name.en} (${s.status === 'live' ? 'live' : 'in progress'}, ${s.kind.en}): ${s.what.en}. ${s.detail.en}`).join('\n')}

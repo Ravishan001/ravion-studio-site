@@ -6,7 +6,7 @@ export const metadata = {
   alternates: { canonical: '/privacy' },
 };
 
-const UPDATED = '17 November 2026';
+const UPDATED = '8 December 2026';
 
 export default function Privacy() {
   return (
@@ -34,6 +34,11 @@ export default function Privacy() {
             <b>Contact form and estimator.</b> When you send the contact form or an estimate, we receive what you enter: your name, phone
             number, business name, the service you need and your message. Some of these open WhatsApp with your message filled in, and
             nothing is sent until you press send in WhatsApp.
+          </li>
+          <li>
+            <b>Ravion POS subscriptions.</b> When you subscribe on /ravion-pos, we receive your name, business name, phone, email and
+            address, and PayHere tells us whether each monthly payment went through. Your card details are entered on PayHere&apos;s page and
+            are handled by PayHere. We never see or store your full card number.
           </li>
           <li>
             <b>WhatsApp and email.</b> If you message or email us, we receive your number or address and what you write.

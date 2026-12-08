@@ -12,3 +12,8 @@
 
 3. **Founder portfolio page** (`/ravishan-tennakoon/`)
    Check: `/ravishan-tennakoon` redirects to `/ravishan-tennakoon/` and loads; the footer link on home and service pages works.
+
+4. **Ravion POS checkout** (`/ravion-pos`, added 8 Dec 2026)
+   Check: `/ravion-pos` and `/ravion-pos/thanks` return 200 in `npm run preview`; `POST /api/payhere/checkout` returns
+   `not-configured` (503) without PayHere keys and signed fields with them; `/api/payhere/notify` rejects a bad `md5sig` (400).
+   The home page "Ravion POS" section and the POS pricing tab link go to `/ravion-pos`.
