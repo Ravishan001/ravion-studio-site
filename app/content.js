@@ -98,6 +98,10 @@ export const T = {
       tabLink: 'Ravion POS',
       appTitle: 'Works from the mobile app alone',
       more: 'See how Ravion POS works',
+      solTag: 'Or pay monthly',
+      solText: 'Our ready POS platform, set up for your shop, with a mobile app.',
+      solLink: 'See Ravion POS',
+      custom: 'Custom build, your own system and database',
     },
     pricing: {
       title: 'Plans and starting prices',
@@ -309,6 +313,10 @@ export const T = {
       tabLink: 'Ravion POS',
       appTitle: 'Mobile app එකෙන් විතරක් වුණත් වැඩ කරනවා',
       more: 'Ravion POS වැඩ කරන හැටි බලන්න',
+      solTag: 'නැත්නම් මාසිකව ගෙවන්න',
+      solText: 'අපේ ready POS platform එක, ඔයාගේ කඩේට setup කරලා, mobile app එකත් එක්ක.',
+      solLink: 'Ravion POS බලන්න',
+      custom: 'Custom build, ඔයාටම අයිති system එක සහ database එක',
     },
     pricing: {
       title: 'Plans සහ ආරම්භක මිල',

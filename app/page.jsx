@@ -33,6 +33,7 @@ const photoBg = (src, color) =>
   src ? { background: `${color} url(${src}) center / cover no-repeat` } : { background: color };
 
 const waLink = (text) => `https://wa.me/${CONTACT.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
+const rsFmt = (n) => `Rs. ${Math.round(n).toLocaleString('en-US')}`;
 const L = (v, lang) => (v && typeof v === 'object' && 'en' in v ? v[lang] : v);
 
 function store(key, value) {
@@ -512,7 +513,21 @@ function Solutions({ t, lang, money, onEstimate, onPlans }) {
                   <li key={ex.en}>{L(ex, lang)}</li>
                 ))}
               </ul>
+              {s.id === 'pos' && (
+                <a className="sol-plat" href="/ravion-pos">
+                  <span className="sol-plat-tag">{t.posSub.solTag}</span>
+                  <span className="sol-plat-name">{POS_SUBSCRIPTION.name}</span>
+                  <span className="sol-plat-price">
+                    <b>{rsFmt(POS_SUBSCRIPTION.monthly)}</b> {t.posSub.monthly} <em>+ {rsFmt(POS_SUBSCRIPTION.setup)} {t.posSub.setup}</em>
+                  </span>
+                  <span className="sol-plat-text">{t.posSub.solText}</span>
+                  <span className="sol-plat-go">
+                    {t.posSub.solLink} <Icon name="arrow" size={15} />
+                  </span>
+                </a>
+              )}
               <div className="sol-foot">
+                {s.id === 'pos' && <p className="sol-custom">{t.posSub.custom}</p>}
                 <p className="sol-price">
                   <span>{t.solutions.from}</span> {money(s.tiers[0])}
                 </p>
@@ -879,8 +894,6 @@ function CurrencyToggle({ t, currency, setCurrency }) {
 }
 
 /* ───────────────────────── POS subscription ───────────────────────── */
-
-const rsFmt = (n) => `Rs. ${Math.round(n).toLocaleString('en-US')}`;
 
 function PosSubscription({ t, lang }) {
   const p = POS_SUBSCRIPTION;

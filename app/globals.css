@@ -3871,3 +3871,16 @@ html[data-lang='si'] .hero h1 {
   .ph-chart { height: 64px; }
   .ph-big { font-size: 21px; }
 }
+
+/* Ravion POS option inside the POS solution card */
+.sol-plat { display: grid; gap: 4px; margin-top: 6px; padding: 16px 18px; border-radius: var(--r-lg); background: var(--night); color: var(--white); text-decoration: none; position: relative; overflow: hidden; transition: transform .2s ease; }
+.sol-plat::after { content: ''; position: absolute; right: -60px; top: -70px; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle, rgba(242,118,46,.45), rgba(242,118,46,0) 70%); pointer-events: none; }
+.sol-plat:hover { transform: translateY(-2px); }
+.sol-plat-tag { justify-self: start; background: var(--gold); color: var(--night); font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+.sol-plat-name { font-family: var(--display); font-weight: 700; font-size: 17px; margin-top: 4px; }
+.sol-plat-price { font-size: 14px; color: var(--on-dark-soft); }
+.sol-plat-price b { font-family: var(--display); font-size: 22px; color: var(--white); letter-spacing: -.02em; }
+.sol-plat-price em { font-style: normal; display: block; font-size: 13px; }
+.sol-plat-text { font-size: 13.5px; color: var(--on-dark); }
+.sol-plat-go { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; color: var(--gold); font-weight: 600; font-size: 14px; }
+.sol-custom { width: 100%; font-size: 13px; color: var(--ink-faint); margin-bottom: -10px; }
