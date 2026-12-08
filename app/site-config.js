@@ -338,3 +338,28 @@ export const INDUSTRIES = [
   { id: 'education', name: t('Tuition & education', 'Tuition සහ education'), estimate: 'management', modules: ['customers', 'billing', 'appointments', 'documents'],
     items: [t('Student & class management', 'Students සහ classes manage කරන්න'), t('Fee payments & reminders', 'Fee payments සහ reminders'), t('Learning app for students', 'Students ලාට learning app එකක්'), t('AI study assistant', 'AI study assistant')] },
 ];
+
+// ── Ravion POS: our own POS platform, paid monthly by card ──
+// Shown on the home page, the POS pricing tab and /ravion-pos (product page + card checkout).
+// Card payments go through PayHere's Recurring API (see README: "Ravion POS subscription payments").
+// Charged in LKR. Change the numbers here and every page and the checkout follow.
+export const POS_SUBSCRIPTION = {
+  name: 'Ravion POS',
+  setup: 15500, // one-time setup fee: we set the platform up and customise it for the shop
+  monthly: 1999, // charged every month on the same card
+  minMonths: 12, // minimum term shown in the terms
+  includes: [
+    t('Set up and customised for your shop', 'ඔයාගේ කඩේට ගැලපෙන්න customise කරලා setup කරනවා'),
+    t('Billing, receipts & barcode', 'Billing, receipts සහ barcode'),
+    t('Stock & low-stock alerts', 'Stock සහ low-stock alerts'),
+    t('Daily & monthly sales reports', 'දවසේ සහ මාසේ sales reports'),
+    t('Mobile app: run the shop from your phone only', 'Mobile app: phone එකෙන් විතරක් කඩේ run කරන්න පුළුවන්'),
+    t('Hosting, backups, updates & support', 'Hosting, backups, updates සහ support'),
+  ],
+  app: [
+    t('Android and iPhone', 'Android සහ iPhone'),
+    t('Bill, check stock and see sales from your phone', 'Phone එකෙන් bill කරන්න, stock බලන්න, sales බලන්න'),
+    t('No computer needed: the phone is enough to start', 'Computer එකක් ඕන නැහැ: පටන් ගන්න phone එක ඇති'),
+    t('Add a PC or tablet later; everything stays in sync', 'පස්සේ PC එකක් හරි tablet එකක් හරි එකතු කරන්න, ඔක්කොම sync වෙනවා'),
+  ],
+};

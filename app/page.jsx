@@ -12,6 +12,7 @@ import {
   SYSTEMS,
   PROJECTS,
   INDUSTRIES,
+  POS_SUBSCRIPTION,
 } from './site-config';
 import { serviceById } from './services/data';
 
@@ -85,6 +86,7 @@ const ICONS = {
   close: 'M6 6l12 12M18 6L6 18',
   external: 'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5',
   send: 'M4 12l16-8-6 16-2.5-6.5z',
+  arrow: 'M5 12h14M13 6l6 6-6 6',
 };
 
 function Icon({ name, size = 22, className = '' }) {
@@ -876,6 +878,68 @@ function CurrencyToggle({ t, currency, setCurrency }) {
   );
 }
 
+/* ───────────────────────── POS subscription ───────────────────────── */
+
+const rsFmt = (n) => `Rs. ${Math.round(n).toLocaleString('en-US')}`;
+
+function PosSubscription({ t, lang }) {
+  const p = POS_SUBSCRIPTION;
+  const s = t.posSub;
+  return (
+    <section className="section possub-section" id="pos-subscription">
+      <div className="wrap possub-grid">
+        <div className="possub-copy">
+          <p className="possub-kicker">
+            <Icon name="pos" size={18} /> {s.kicker}
+          </p>
+          <h2>{s.title}</h2>
+          <p className="possub-sub">{s.sub}</p>
+          <ul className="possub-list">
+            {p.includes.map((it) => (
+              <li key={it.en}>
+                <Icon name="check" size={16} /> {L(it, lang)}
+              </li>
+            ))}
+          </ul>
+          <div className="possub-app">
+            <p className="possub-app-title">
+              <Icon name="phone" size={18} /> {s.appTitle}
+            </p>
+            <ul>
+              {p.app.map((it) => (
+                <li key={it.en}>{L(it, lang)}</li>
+              ))}
+            </ul>
+          </div>
+          <a className="possub-more" href="/ravion-pos">
+            {s.more} <Icon name="arrow" size={16} />
+          </a>
+        </div>
+        <aside className="possub-card" aria-label={s.title}>
+          <div className="possub-price-row">
+            <p className="possub-name">{p.name}</p>
+            <p className="possub-price">{rsFmt(p.monthly)}</p>
+            <p className="possub-per">{s.monthly}</p>
+          </div>
+          <p className="possub-setup">
+            + <b>{rsFmt(p.setup)}</b> {s.setup}
+          </p>
+          <p className="possub-auto">{s.auto}</p>
+          <a className="btn btn-sun btn-block" href="/ravion-pos">
+            {s.cta} <Icon name="arrow" size={18} />
+          </a>
+          <a className="btn btn-line-light btn-block" href={waLink('Hi, I want to know about Ravion POS')} target="_blank" rel="noopener">
+            {s.ask}
+          </a>
+          <p className="possub-terms">
+            {s.lkrOnly}. {s.terms.replace('{m}', p.minMonths)}
+          </p>
+        </aside>
+      </div>
+    </section>
+  );
+}
+
 function Pricing({ t, lang, currency, setCurrency, money, tab, setTab }) {
   const active = Math.max(0, SOLUTIONS.findIndex((s) => s.id === tab));
   const s = SOLUTIONS[active];
@@ -951,6 +1015,14 @@ function Pricing({ t, lang, currency, setCurrency, money, tab, setTab }) {
               {t.pricing.from} {money(s.care)} <span>{t.pricing.perMonth}</span>
             </p>
           </div>
+          {s.id === 'pos' && (
+            <p className="possub-tabnote">
+              {t.posSub.tabNote}{' '}
+              <a href="/ravion-pos">
+                {t.posSub.tabLink}: {rsFmt(POS_SUBSCRIPTION.setup)} + {rsFmt(POS_SUBSCRIPTION.monthly)} {t.posSub.monthly}
+              </a>
+            </p>
+          )}
           <p className="pay-note">{t.pricing.payment}</p>
         </div>
       </div>
@@ -1601,6 +1673,7 @@ export default function Page() {
         <Industries t={t} lang={lang} money={money} onEstimate={startEstimate} />
         <Work t={t} lang={lang} />
         <WhatsAppDemo t={t} lang={lang} />
+        <PosSubscription t={t} lang={lang} />
         <Pricing t={t} lang={lang} currency={currency} setCurrency={setCurrency} money={money} tab={priceTab} setTab={setPriceTab} />
         <Estimator t={t} lang={lang} currency={currency} setCurrency={setCurrency} fmt={fmt} est={est} setEst={setEst} />
         <Process t={t} />

@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { CONTACT } from '../../site-config';
+import { CONTACT, POS_SUBSCRIPTION } from '../../site-config';
 import { SERVICES, SITE, serviceBySlug, sol, rs, usd, waLink, industriesFor } from '../data';
 import { SvcHeader, SvcFooter, Icon, ICON_FOR } from '../chrome';
 
@@ -140,6 +140,23 @@ export default async function ServicePage({ params }) {
             </div>
           </div>
         </section>
+
+        {svc.id === 'pos' && (
+          <section className="svc-section rpos-banner-section">
+            <div className="wrap">
+              <a className="rpos-banner" href="/ravion-pos">
+                <span className="rpos-banner-tag">New</span>
+                <span className="rpos-banner-text">
+                  <b>{POS_SUBSCRIPTION.name}</b>: our ready POS platform with a mobile app, customised for your shop.{' '}
+                  {rs(POS_SUBSCRIPTION.setup)} setup + {rs(POS_SUBSCRIPTION.monthly)} / month by card.
+                </span>
+                <span className="rpos-banner-go">
+                  See Ravion POS <Icon name="arrow" size={16} />
+                </span>
+              </a>
+            </div>
+          </section>
+        )}
 
         {/* Features */}
         <section className="svc-section">

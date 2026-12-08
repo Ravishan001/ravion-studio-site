@@ -86,3 +86,24 @@ Build command `npx opennextjs-cloudflare build`, deploy command `npx opennextjs-
 
 Runtime secrets (Settings → Variables and Secrets): `GEMINI_API_KEY`, `CHAT_LOG_WEBHOOK`, `CHAT_LOG_SECRET`, optional `GEMINI_MODEL`, `GEMINI_FALLBACK_MODELS`.
 `NEXT_PUBLIC_*` values are read at build time, so add those under Settings → Build → Variables.
+
+## Ravion POS subscription payments (PayHere)
+
+The `/ravion-pos` page sells Ravion POS as a monthly card subscription (setup fee + monthly charge).
+Prices and what is included live in `POS_SUBSCRIPTION` in `app/site-config.js`.
+
+Card payments use PayHere's Recurring API. Until the variables below are set, the page still shows,
+and the form asks visitors to message you on WhatsApp instead.
+
+1. Open a PayHere business account and get **Recurring Billing** enabled.
+2. PayHere → Integrations → add the domain `www.ravionstudio.com` → copy the **Merchant ID** and **Merchant Secret**.
+3. Cloudflare → Workers → ravion-studio-site → Settings → Variables and Secrets:
+   - `PAYHERE_MERCHANT_ID` = your Merchant ID
+   - `PAYHERE_MERCHANT_SECRET` = your Merchant Secret (type: Secret)
+   - `PAYHERE_SANDBOX` = `true` while testing with a sandbox merchant, then delete it to go live
+   - optional `SUBSCRIPTION_WEBHOOK` (+ `SUBSCRIPTION_WEBHOOK_SECRET`): a URL (Apps Script / n8n) that receives every verified payment as JSON
+4. Redeploy with `npx opennextjs-cloudflare deploy`.
+
+PayHere calls `/api/payhere/notify` after the first payment and every monthly charge; the route checks the
+signature before trusting it. PayHere also emails you about each payment. Cancel or retry subscriptions
+in the PayHere dashboard (Subscriptions).
