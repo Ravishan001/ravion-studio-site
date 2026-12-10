@@ -60,7 +60,7 @@ export default function RootLayout({ children }) {
       <body>
         {children}
         {/* Ravion SEO Engine analytics — cookie-free views, visitors & clicks (see SEO Engine → Analytics) */}
-        <Script src="https://seo-engine.ravionstudio1.workers.dev/a/s.js" data-site="ravion-studio" strategy="afterInteractive" />
+        <Script src="https://analytics.ravionstudio.com/a/s.js" data-site="ravion-studio" strategy="afterInteractive" />
       </body>
     </html>
   );

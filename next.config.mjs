@@ -16,8 +16,8 @@ function listImages() {
   return found;
 }
 
-// Security headers for every page (the analytics host is first-party, run by our SEO engine).
-const ANALYTICS = 'https://seo-engine.ravionstudio1.workers.dev';
+// Security headers for every page. Analytics is first-party: our SEO engine worker on analytics.ravionstudio.com.
+const ANALYTICS = 'https://analytics.ravionstudio.com';
 const CSP = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === 'production' ? '' : " 'unsafe-eval'"} ${ANALYTICS}`,
