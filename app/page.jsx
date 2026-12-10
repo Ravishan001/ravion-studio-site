@@ -14,6 +14,7 @@ import {
   INDUSTRIES,
   POS_SUBSCRIPTION,
 } from './site-config';
+import { LegalBottom } from './legal';
 import { serviceById } from './services/data';
 
 // Photos added to public/img/... (see next.config.mjs). Returns the file for a slot, or null.
@@ -945,7 +946,7 @@ function PosSubscription({ t, lang }) {
             {s.ask}
           </a>
           <p className="possub-terms">
-            {s.lkrOnly}. {s.terms.replace('{m}', p.minMonths)}
+            {s.lkrOnly}. {s.terms} <a href="/refund-policy">Refunds</a>
           </p>
         </aside>
       </div>
@@ -1719,13 +1720,7 @@ export default function Page() {
             <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
           </div>
         </div>
-        <div className="wrap footer-bottom">
-          <p>
-            © {new Date().getFullYear()} {t.footer.rights}, {CONTACT.location}
-          </p>
-          <a href="/privacy">{t.footer.privacy}</a>
-          <a href="/ravishan-tennakoon/">{t.footer.founder}</a>
-        </div>
+        <LegalBottom />
       </footer>
       <ChatWidget t={t} lang={lang} money={money} />
     </>

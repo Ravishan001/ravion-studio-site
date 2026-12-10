@@ -1,5 +1,6 @@
 // Header, footer and icons for the service pages (server-rendered, no JavaScript needed).
 import { CONTACT } from '../site-config';
+import { LegalBottom } from '../legal';
 import { SERVICES, waLink } from './data';
 
 export function Mark({ size = 34 }) {
@@ -96,11 +97,7 @@ export function SvcFooter() {
           <a href="/blog">Blog</a>
         </div>
       </div>
-      <div className="wrap footer-bottom">
-        <p>© {new Date().getFullYear()} Ravion Studio, Kuliyapitiya, {CONTACT.location}</p>
-        <a href="/privacy">Privacy policy</a>
-        <a href="/ravishan-tennakoon/">Founder: Ravishan Tennakoon</a>
-      </div>
+      <LegalBottom />
     </footer>
   );
 }

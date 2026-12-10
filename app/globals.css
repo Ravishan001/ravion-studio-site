@@ -3884,3 +3884,21 @@ html[data-lang='si'] .hero h1 {
 .sol-plat-text { font-size: 13.5px; color: var(--on-dark); }
 .sol-plat-go { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; color: var(--gold); font-weight: 600; font-size: 14px; }
 .sol-custom { width: 100%; font-size: 13px; color: var(--ink-faint); margin-bottom: -10px; }
+
+/* ───────── Company entity line + legal links (every footer) ───────── */
+.legal-bottom { flex-direction: column; align-items: flex-start; gap: 10px; }
+.entity-line { font-size: 13.5px; line-height: 1.6; opacity: 0.8; max-width: 90ch; margin: 0; }
+.entity-line b { font-weight: 600; opacity: 1; }
+.legal-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; width: 100%; }
+.legal-row p { margin: 0; }
+.legal-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.legal-foot { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
+.legal-foot .entity-line { color: var(--ink-faint); opacity: 1; }
+.legal-foot .legal-links a { font-size: 14px; }
+.legal-table { width: 100%; border-collapse: collapse; margin: 8px 0 4px; font-size: 15.5px; }
+.legal-table th, .legal-table td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+.legal-table th { width: 34%; color: var(--night); font-weight: 600; }
+@media (max-width: 560px) {
+  .legal-table th, .legal-table td { display: block; width: auto; padding: 4px 0; border: 0; }
+  .legal-table tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); }
+}
