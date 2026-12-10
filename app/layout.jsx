@@ -1,19 +1,29 @@
 import './globals.css';
 import Script from 'next/script';
-import { CONTACT } from './site-config';
+import { CONTACT, COMPANY } from './site-config';
 
 const ORG = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
   name: 'Ravion Studio',
+  legalName: COMPANY.legalName,
+  foundingDate: String(COMPANY.founded),
+  founder: { '@type': 'Person', name: COMPANY.founder },
   url: 'https://www.ravionstudio.com',
   logo: 'https://www.ravionstudio.com/logo-512.png',
   image: 'https://www.ravionstudio.com/og.png',
   description:
-    'Software company in Sri Lanka building management systems, POS, mobile apps, websites, online stores and AI agents for businesses.',
+    'US-registered software company with its delivery team in Sri Lanka, building management systems, POS, mobile apps, websites, online stores and AI agents for businesses.',
   telephone: '+' + CONTACT.call,
   email: CONTACT.email,
-  address: { '@type': 'PostalAddress', addressLocality: 'Kuliyapitiya', addressCountry: 'LK' },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: COMPANY.address[0],
+    addressLocality: 'Sheridan',
+    addressRegion: 'WY',
+    postalCode: '82801',
+    addressCountry: 'US',
+  },
   areaServed: ['LK', 'Worldwide'],
   knowsLanguage: ['en', 'si'],
 };
@@ -22,7 +32,7 @@ export const metadata = {
   metadataBase: new URL('https://www.ravionstudio.com'),
   title: 'Ravion Studio | Software, Apps, Websites & AI Agents',
   description:
-    'Ravion Studio is a software company in Sri Lanka building management systems, POS, mobile apps, websites, online stores and AI agents for businesses here and abroad.',
+    'Ravion Studio LLC is a US-registered software company with its delivery team in Sri Lanka, building management systems, POS, mobile apps, websites, online stores and AI agents for businesses in Sri Lanka and abroad.',
   alternates: { canonical: '/' },
   icons: { icon: '/favicon.svg' },
   openGraph: {

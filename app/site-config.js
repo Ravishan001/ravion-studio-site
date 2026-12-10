@@ -13,6 +13,19 @@ export const CONTACT = {
   location: 'Sri Lanka',
 };
 
+// The legal entity behind the site. Shown in every footer, the About page, Terms and Refund policy.
+export const COMPANY = {
+  legalName: 'Ravion Studio LLC',
+  state: 'Wyoming',
+  kind: 'a Wyoming limited liability company',
+  address: ['30 N Gould St Ste R', 'Sheridan, WY 82801', 'USA'],
+  addressLine: '30 N Gould St Ste R, Sheridan, WY 82801, USA',
+  delivery: 'Kuliyapitiya, Sri Lanka',
+  founded: 2026,
+  team: 2,
+  founder: 'Ravishan Tennakoon',
+};
+
 // Optional webhooks (see README). Leave empty to use the built-in behaviour.
 export const CHAT_WEBHOOK = process.env.NEXT_PUBLIC_CHAT_WEBHOOK || '';
 export const CONTACT_WEBHOOK = process.env.NEXT_PUBLIC_CONTACT_WEBHOOK || '';
@@ -341,13 +354,14 @@ export const INDUSTRIES = [
 
 // ── Ravion POS: our own POS platform, paid monthly by card ──
 // Shown on the home page, the POS pricing tab and /ravion-pos (product page + card checkout).
-// Card payments go through PayHere's Recurring API (see README: "Ravion POS subscription payments").
+// Early access for now (the form opens WhatsApp). Card subscriptions will use Stripe (see README: "Ravion POS (early access)").
 // Charged in LKR. Change the numbers here and every page and the checkout follow.
 export const POS_SUBSCRIPTION = {
   name: 'Ravion POS',
   setup: 15500, // one-time setup fee: we set the platform up and customise it for the shop
   monthly: 1999, // charged every month on the same card
-  minMonths: 12, // minimum term shown in the terms
+  graceDays: 7, // days after a missed payment before the account is paused
+  status: 'early-access', // 'early-access' until card payments open, then 'live'
   includes: [
     t('Set up and customised for your shop', 'ඔයාගේ කඩේට ගැලපෙන්න customise කරලා setup කරනවා'),
     t('Billing, receipts & barcode', 'Billing, receipts සහ barcode'),

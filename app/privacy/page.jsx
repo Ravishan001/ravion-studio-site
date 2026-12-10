@@ -1,4 +1,5 @@
-import { CONTACT } from '../site-config';
+import { CONTACT, COMPANY } from '../site-config';
+import { EntityLine, LEGAL_LINKS } from '../legal';
 
 export const metadata = {
   title: 'Privacy Policy | Ravion Studio',
@@ -6,7 +7,7 @@ export const metadata = {
   alternates: { canonical: '/privacy' },
 };
 
-const UPDATED = '8 December 2026';
+const UPDATED = '11 December 2026';
 
 export default function Privacy() {
   return (
@@ -19,7 +20,7 @@ export default function Privacy() {
         <p className="legal-updated">Last updated: {UPDATED}</p>
 
         <p>
-          Ravion Studio (&quot;we&quot;, &quot;us&quot;) builds software, apps, websites and AI agents for businesses. This page explains what
+          Ravion Studio LLC, a Wyoming limited liability company (&quot;Ravion Studio&quot;, &quot;we&quot;, &quot;us&quot;), builds software, apps, websites and AI agents for businesses. This page explains what
           information we collect through ravionstudio.com, why we collect it, and the choices you have.
         </p>
 
@@ -36,9 +37,9 @@ export default function Privacy() {
             nothing is sent until you press send in WhatsApp.
           </li>
           <li>
-            <b>Ravion POS subscriptions.</b> When you subscribe on /ravion-pos, we receive your name, business name, phone, email and
-            address, and PayHere tells us whether each monthly payment went through. Your card details are entered on PayHere&apos;s page and
-            are handled by PayHere. We never see or store your full card number.
+            <b>Ravion POS early access.</b> When you ask for early access on /ravion-pos, the details you enter (name, business name, phone,
+            email and city) open in WhatsApp as a message, and nothing is sent until you press send. When card subscriptions open, card
+            details will be entered on our payment processor&apos;s secure page; we will never see or store your full card number.
           </li>
           <li>
             <b>WhatsApp and email.</b> If you message or email us, we receive your number or address and what you write.
@@ -82,7 +83,7 @@ export default function Privacy() {
             <b>WhatsApp (Meta)</b> carries messages you choose to send us on WhatsApp.
           </li>
         </ul>
-        <p>These providers may store data outside Sri Lanka.</p>
+        <p>These providers may store data outside Sri Lanka and the United States.</p>
 
         <h2>How long we keep it</h2>
         <p>
@@ -104,11 +105,21 @@ export default function Privacy() {
           <br />
           Email: <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
           <br />
-          {CONTACT.location}
+          {COMPANY.legalName}, {COMPANY.addressLine}. Delivery team in {COMPANY.delivery}.
         </p>
 
         <h2>Changes</h2>
         <p>If we change this policy, we will update this page and the date at the top.</p>
+        <div className="legal-foot">
+          <EntityLine />
+          <nav className="legal-links" aria-label="Legal">
+            {LEGAL_LINKS.map(([href, label]) => (
+              <a key={href} href={href}>
+                {label}
+              </a>
+            ))}
+          </nav>
+        </div>
       </div>
     </main>
   );

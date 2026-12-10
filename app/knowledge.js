@@ -24,7 +24,8 @@ const EXTRA_FACTS = `
 
 export const KNOWLEDGE = `
 ABOUT
-- Ravion Studio is a software company in Sri Lanka, founded and run by Ravishan Tennakoon. We design and build custom software for businesses in Sri Lanka and abroad.
+- Ravion Studio is run by Ravion Studio LLC, a Wyoming (USA) limited liability company (registered office: 30 N Gould St Ste R, Sheridan, WY 82801, USA), founded in 2026 by Ravishan Tennakoon. The delivery team (2 people) works from Kuliyapitiya, Sri Lanka. We design and build custom software for businesses in Sri Lanka and abroad.
+- Policies: Terms of Service at /terms, Refund & Cancellation policy at /refund-policy, About at /about.
 - We build: business management systems (inventory, customers/CRM, staff & attendance & leave, payroll, billing, purchasing, projects, appointments, documents/records, database systems, dashboards and full custom ERP), POS systems, mobile apps (Android and iPhone), websites and online stores, AI agents and chatbots, and automations/integrations.
 - We work in Sinhala and English. Clients in Sri Lanka pay in LKR, clients abroad in USD.
 
@@ -47,7 +48,7 @@ ${Object.entries(ESTIMATOR.types)
 
 OUR OWN PRODUCT
 - ${BOOKING_PRODUCT.name} (${BOOKING_PRODUCT.url}): ${BOOKING_PRODUCT.text.en}
-- ${POS_SUBSCRIPTION.name} (www.ravionstudio.com/ravion-pos): our ready POS platform, customised for each shop, with a mobile app (Android and iPhone) that can run the shop on its own. Rs. ${POS_SUBSCRIPTION.setup.toLocaleString('en-US')} setup, then Rs. ${POS_SUBSCRIPTION.monthly.toLocaleString('en-US')} a month charged to the customer's card (PayHere). Minimum ${POS_SUBSCRIPTION.minMonths} months, hardware not included. Includes: ${POS_SUBSCRIPTION.includes.map((i) => i.en).join('; ')}. Customers subscribe on that page. Suggest it to single shops that want a low upfront cost; suggest a custom POS for many counters, branches or special features.
+- ${POS_SUBSCRIPTION.name} (www.ravionstudio.com/ravion-pos): our ready POS platform, customised for each shop, with a mobile app (Android and iPhone) that can run the shop on its own. Rs. ${POS_SUBSCRIPTION.setup.toLocaleString('en-US')} setup, then Rs. ${POS_SUBSCRIPTION.monthly.toLocaleString('en-US')} a month by card. No minimum term: cancel any time before the next charge. If a payment is missed, the account is paused after ${POS_SUBSCRIPTION.graceDays} days until it is paid; data is kept. The setup fee is refunded only if cancelled before setup starts. Hardware not included. Ravion POS is in early access: card subscriptions open soon, so for now customers request access on that page or on WhatsApp. Includes: ${POS_SUBSCRIPTION.includes.map((i) => i.en).join('; ')}. Customers request early access on that page. Suggest it to single shops that want a low upfront cost; suggest a custom POS for many counters, branches or special features.
 
 OUR WORK
 ${SYSTEMS.map((s) => `- ${typeof s.name === 'string' ? s.name : s.name.en} (${s.status === 'live' ? 'live' : 'in progress'}, ${s.kind.en}): ${s.what.en}. ${s.detail.en}`).join('\n')}

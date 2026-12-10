@@ -1,72 +1,47 @@
 'use client';
 
 import { useState } from 'react';
+import { CONTACT } from '../site-config';
 
+// Early access: the details open in WhatsApp as a message. Nothing is sent until the visitor presses send.
+// When card subscriptions open (Stripe), this form becomes the checkout.
 const FIELDS = [
   ['firstName', 'First name', 'given-name', 'text'],
   ['lastName', 'Last name', 'family-name', 'text'],
   ['business', 'Shop / business name', 'organization', 'text'],
   ['phone', 'Phone (WhatsApp)', 'tel', 'tel'],
-  ['email', 'Email (for receipts)', 'email', 'email'],
-  ['address', 'Shop address', 'street-address', 'text'],
+  ['email', 'Email', 'email', 'email'],
   ['city', 'City', 'address-level2', 'text'],
 ];
 
-export default function SubscribeForm({ cancelled, minMonths, waHref }) {
+export default function SubscribeForm() {
   const [v, setV] = useState({});
   const [agree, setAgree] = useState(false);
-  const [busy, setBusy] = useState(false);
   const [bad, setBad] = useState([]);
-  const [msg, setMsg] = useState(cancelled ? 'The payment was cancelled. Nothing was charged. You can try again below.' : '');
 
-  async function submit(e) {
+  function submit(e) {
     e.preventDefault();
-    setBusy(true);
-    setMsg('');
-    setBad([]);
-    try {
-      const res = await fetch('/api/payhere/checkout', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...v, agree }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!data.ok) {
-        if (data.reason === 'invalid') {
-          setBad(data.fields || []);
-          setMsg('Please check the highlighted fields.');
-        } else if (data.reason === 'not-configured') {
-          setMsg('Card payments open soon. Please message us on WhatsApp and we will set you up.');
-        } else if (data.reason === 'too-many') {
-          setMsg('Too many tries. Please wait a few minutes, or message us on WhatsApp.');
-        } else {
-          setMsg('Something went wrong. Please try again, or message us on WhatsApp.');
-        }
-        setBusy(false);
-        return;
-      }
-      const form = document.createElement('form');
-      form.method = 'POST';
-      form.action = data.action;
-      for (const [k, val] of Object.entries(data.fields)) {
-        const input = document.createElement('input');
-        input.type = 'hidden';
-        input.name = k;
-        input.value = val;
-        form.appendChild(input);
-      }
-      document.body.appendChild(form);
-      form.submit();
-    } catch {
-      setMsg('Could not connect. Please check your internet and try again.');
-      setBusy(false);
-    }
+    const val = (k) => (v[k] || '').trim();
+    const errors = FIELDS.map(([k]) => k).filter((k) => !val(k));
+    if (val('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))) errors.push('email');
+    if (!agree) errors.push('agree');
+    setBad(errors);
+    if (errors.length) return;
+    const text = [
+      'Hi, I want early access to Ravion POS.',
+      `Name: ${val('firstName')} ${val('lastName')}`,
+      `Business: ${val('business')}`,
+      `Phone: ${val('phone')}`,
+      `Email: ${val('email')}`,
+      `City: ${val('city')}`,
+    ].join('\n');
+    window.open(`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   }
 
   return (
     <form className="rpos-form" onSubmit={submit} noValidate>
       {FIELDS.map(([name, label, auto, type]) => (
-        <label key={name} className={`rpos-field ${name === 'address' ? 'is-wide' : ''} ${bad.includes(name) ? 'is-bad' : ''}`}>
+        <label key={name} className={`rpos-field ${bad.includes(name) ? 'is-bad' : ''}`}>
           <span>{label}</span>
           <input
             name={name}
@@ -82,23 +57,20 @@ export default function SubscribeForm({ cancelled, minMonths, waHref }) {
       <label className={`rpos-agree ${bad.includes('agree') ? 'is-bad' : ''}`}>
         <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
         <span>
-          I agree to the monthly charge on my card, the {minMonths}-month minimum term and the <a href="/privacy">privacy policy</a>.
+          I have read the <a href="/terms">Terms of Service</a>, the <a href="/refund-policy">Refund &amp; Cancellation Policy</a> and the{' '}
+          <a href="/privacy">Privacy Policy</a>.
         </span>
       </label>
-      {msg && (
+      {bad.length > 0 && (
         <p className="rpos-msg" role="status">
-          {msg}
+          Please check the highlighted fields.
         </p>
       )}
-      <button type="submit" className="btn btn-sun btn-block" disabled={busy}>
-        {busy ? 'Opening secure payment…' : 'Continue to secure card payment'}
+      <button type="submit" className="btn btn-sun btn-block">
+        Send on WhatsApp
       </button>
       <p className="rpos-form-note">
-        Payments by PayHere (Visa, Mastercard, Amex). Prefer to talk first?{' '}
-        <a href={waHref} target="_blank" rel="noopener">
-          WhatsApp us
-        </a>
-        .
+        Opens WhatsApp with your details filled in. Nothing is sent until you press send. Or email {CONTACT.email}.
       </p>
     </form>
   );
