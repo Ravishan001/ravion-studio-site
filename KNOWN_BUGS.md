@@ -16,3 +16,8 @@
 4. **Ravion POS and legal pages** (updated 11 Dec 2026)
    Check: `/ravion-pos`, `/about`, `/terms`, `/refund-policy` and `/privacy` return 200 in `npm run preview`;
    every footer shows the same "Ravion Studio LLC" entity line and legal links; no page mentions PayHere or a minimum term.
+
+5. **CSP blocked Cloudflare Web Analytics** (fixed 11 Dec 2026)
+   Cloudflare injects `static.cloudflareinsights.com/beacon.min.js`; the CSP in `next.config.mjs` must allow it
+   (script-src) and `cloudflareinsights.com` (connect-src), next to `analytics.ravionstudio.com`.
+   Check: the response CSP of `/` contains both hosts, and the browser console shows no CSP error.
