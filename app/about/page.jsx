@@ -43,7 +43,7 @@ export default function About() {
           <tr>
             <th>Team</th>
             <td>
-              {COMPANY.team} people, working from {COMPANY.delivery}
+              {COMPANY.team} {COMPANY.team === 1 ? 'person' : 'people'}, working from {COMPANY.delivery}
             </td>
           </tr>
           <tr>

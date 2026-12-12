@@ -24,7 +24,7 @@ const EXTRA_FACTS = `
 
 export const KNOWLEDGE = `
 ABOUT
-- Ravion Studio is run by Ravion Studio LLC, a Wyoming (USA) limited liability company (registered office: 30 N Gould St Ste R, Sheridan, WY 82801, USA), founded in 2026 by Ravishan Tennakoon. The delivery team (2 people) works from Kuliyapitiya, Sri Lanka. We design and build custom software for businesses in Sri Lanka and abroad.
+- Ravion Studio is run by Ravion Studio LLC, a Wyoming (USA) limited liability company (registered office: 30 N Gould St Ste R, Sheridan, WY 82801, USA), founded in 2026 by Ravishan Tennakoon. The delivery team (1 person, the founder) works from Kuliyapitiya, Sri Lanka. We design and build custom software for businesses in Sri Lanka and abroad.
 - Policies: Terms of Service at /terms, Refund & Cancellation policy at /refund-policy, About at /about.
 - We build: business management systems (inventory, customers/CRM, staff & attendance & leave, payroll, billing, purchasing, projects, appointments, documents/records, database systems, dashboards and full custom ERP), POS systems, mobile apps (Android and iPhone), websites and online stores, AI agents and chatbots, and automations/integrations.
 - We work in Sinhala and English. Clients in Sri Lanka pay in LKR, clients abroad in USD.

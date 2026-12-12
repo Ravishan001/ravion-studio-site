@@ -22,7 +22,7 @@ export const COMPANY = {
   addressLine: '30 N Gould St Ste R, Sheridan, WY 82801, USA',
   delivery: 'Kuliyapitiya, Sri Lanka',
   founded: 2026,
-  team: 2,
+  team: 1,
   founder: 'Ravishan Tennakoon',
 };
 
