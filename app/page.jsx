@@ -1708,6 +1708,8 @@ export default function Page() {
           </div>
           <nav className="footer-nav" aria-label="Footer">
             <a href="/services">{t.nav.solutions}</a>
+            <a href="/website-design-price-sri-lanka">Website prices</a>
+            <a href="/whatsapp-chatbot-sri-lanka">WhatsApp chatbot</a>
             <a href="#work">{t.nav.work}</a>
             <a href="#pricing">{t.nav.pricing}</a>
             <a href="#estimate">{t.nav.estimate}</a>

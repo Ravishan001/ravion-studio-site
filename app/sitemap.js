@@ -7,6 +7,8 @@ export default function sitemap() {
     { url: `${base}/`, lastModified: now, changeFrequency: 'monthly', priority: 1 },
     { url: `${base}/services`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     ...SERVICES.map((s) => ({ url: `${base}/services/${s.slug}`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 })),
+    { url: `${base}/website-design-price-sri-lanka`, lastModified: now, changeFrequency: 'monthly', priority: 1 },
+    { url: `${base}/whatsapp-chatbot-sri-lanka`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${base}/ravion-pos`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${base}/about`, lastModified: now, changeFrequency: 'yearly', priority: 0.6 },
     { url: `${base}/terms`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },

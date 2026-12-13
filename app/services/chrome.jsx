@@ -87,6 +87,8 @@ export function SvcFooter() {
               {s.short}
             </a>
           ))}
+          <a href="/website-design-price-sri-lanka">Website prices</a>
+          <a href="/whatsapp-chatbot-sri-lanka">WhatsApp chatbot</a>
         </nav>
         <div className="footer-contact">
           <a href={waLink()} target="_blank" rel="noopener">
