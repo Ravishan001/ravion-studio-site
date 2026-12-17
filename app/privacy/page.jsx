@@ -7,7 +7,7 @@ export const metadata = {
   alternates: { canonical: '/privacy' },
 };
 
-const UPDATED = '11 December 2026';
+const UPDATED = '17 December 2026';
 
 export default function Privacy() {
   return (
@@ -110,6 +110,20 @@ export default function Privacy() {
 
         <h2>Changes</h2>
         <p>If we change this policy, we will update this page and the date at the top.</p>
+
+        <h2>YouTube API Services</h2>
+        <p>
+          Our internal publishing tool, Story Studio, uses YouTube API Services to upload videos, thumbnails and subtitles to the
+          owner&apos;s own YouTube channels and to read the owner&apos;s own channel statistics. By using it, the channel owner agrees to be
+          bound by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. Google&apos;s privacy policy applies to
+          this data: <a href="http://www.google.com/policies/privacy">Google Privacy Policy</a>.
+        </p>
+        <p>
+          We store only the authorization token needed to publish to the connected channel. We do not sell, share or use this data for
+          advertising. You can revoke our access at any time at{' '}
+          <a href="https://security.google.com/settings/security/permissions">Google security settings</a>, and you can ask us to
+          delete stored data by emailing <a href="mailto:hello@ravionstudio.com">hello@ravionstudio.com</a>.
+        </p>
         <div className="legal-foot">
           <EntityLine />
           <nav className="legal-links" aria-label="Legal">
